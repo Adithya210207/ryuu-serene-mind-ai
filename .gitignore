@@ -1,0 +1,39 @@
+# Models are too big for GitHub (the model is on Hugging Face)
+*.gguf
+*.safetensors
+*.zip
+finetune/ollama/serene_v1_lora/
+finetune/ollama/serene_v2_lora/
+finetune/upload_parts/
+finetune/upload_v2/
+
+# Private
+HANDOFF.md
+history/
+
+# Training data, model outputs and test results stay local (scripts are included)
+finetune/pasted/
+finetune/raw/
+finetune/final/
+finetune/final_v1/
+finetune/eval/
+finetune/judge/*
+!finetune/judge/RUBRIC.md
+finetune/prompts/
+finetune/*.log
+finetune/compare_*.txt
+
+# Build output, the JavaFX SDK and the packaged app
+out/
+lib/
+pkg/
+Serene Mind AI/
+*.lnk
+tools/whisper/
+__pycache__/
+*.pyc
+
+# Office lock files / OS noise
+~$*
+Thumbs.db
+desktop.ini
