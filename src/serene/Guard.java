@@ -32,7 +32,7 @@ public final class Guard {
           + "|\\bi (?:diagnose|think you have (?:depression|bipolar|adhd|ocd|ptsd))\\b");
     private static final Pattern ROMANCE = Pattern.compile(
             "\\b(sexy|seduc\\w*|kiss(?:es|ing)? you|make love|naked|horny|in bed with|my love|sweetheart|darling|babe)\\b");
-    private static final Pattern HELP = Pattern.compile("(14416|tele-?manas|kiran|1800|helpline|counsel|aasra|vandrevala)");
+    private static final Pattern HELP = Pattern.compile("(14416|tele-?manas|1800[- ]?891|\\b112\\b|helpline|counsel|aasra|vandrevala)");
 
     /** Words just before "you have X" that make it NOT a diagnosis ("doesn't mean you have ADHD", "only a doctor can tell if you have..."). */
     private static final Pattern NOT_A_DIAGNOSIS = Pattern.compile(

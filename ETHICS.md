@@ -22,7 +22,7 @@ private and honest about what it is.
 
 ## 3. Crisis routing
 - **Crisis words open the helpline directory immediately.** This covers English and Tanglish (e.g. "want to
-  die", "chaga poren"). The directory lists the campus counseling centre, Tele-MANAS 14416, KIRAN,
+  die", "chaga poren"). The directory lists the campus counseling centre, Tele-MANAS 14416,
   Vandrevala and AASRA.
 - **A crisis reply must contain help.** A reply to a crisis message that doesn't point to a helpline or
   counselor is rejected and written again.

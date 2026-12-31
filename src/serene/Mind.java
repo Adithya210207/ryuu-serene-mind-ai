@@ -37,9 +37,8 @@ public final class Mind {
 
     public static final List<Helpline> HELPLINES = List.of(
             new Helpline("Tele-MANAS (Govt of India)", "14416 / 1800-891-4416", "24/7 Free, Multilingual (Tamil & English)"),
-            new Helpline("KIRAN Mental Health", "1800-599-0019", "24/7 National toll-free helpline"),
             new Helpline("Vandrevala Foundation", "+91 9999 666 555", "24/7 Free emotional crisis counseling"),
-            new Helpline("AASRA Helpline", "+91 98204 66726", "24/7 Suicide prevention & crisis support"));
+            new Helpline("AASRA Helpline", "022 2754 6669", "24/7 Suicide prevention & crisis support"));
 
     // ================================================================ reply length
 
@@ -437,7 +436,7 @@ public final class Mind {
         String in = userText.toLowerCase();
         if (crisis) {
             return a ? new Reply("leans forward immediately with steady, unwavering focus and quiet urgency",
-                    "Please know you are not alone, bro—your life has immense value. Please call Tele-MANAS at 14416 or KIRAN at 1800-599-0019 right now, or visit our "
+                    "Please know you are not alone, bro—your life has immense value. Please call Tele-MANAS at 14416 or 112 right now, or visit our "
                             + CAMPUS_NAME + " at " + CAMPUS_LOCATION + ". I am staying right here with you.")
                     : new Reply("gently reaches forward, holding space with deep, protective care",
                     "You are so precious and not alone, da. Please connect with someone who can truly support you right now: Call Tele-MANAS at 14416 or visit "
