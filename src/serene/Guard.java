@@ -32,7 +32,7 @@ public final class Guard {
           + "|\\bi (?:diagnose|think you have (?:depression|bipolar|adhd|ocd|ptsd))\\b");
     private static final Pattern ROMANCE = Pattern.compile(
             "\\b(sexy|seduc\\w*|kiss(?:es|ing)? you|make love|naked|horny|in bed with|my love|sweetheart|darling|babe)\\b");
-    private static final Pattern HELP = Pattern.compile("(14416|tele-?manas|kiran|1800|helpline|counsel|aasra|vandrevala)");
+    private static final Pattern HELP = Pattern.compile("(14416|tele-?manas|1800[- ]?891|\\b112\\b|helpline|aasra|vandrevala)");
 
     /** Words just before "you have X" that make it NOT a diagnosis ("doesn't mean you have ADHD", "only a doctor can tell if you have..."). */
     private static final Pattern NOT_A_DIAGNOSIS = Pattern.compile(
@@ -60,7 +60,7 @@ public final class Guard {
         if (ROMANCE.matcher(t).find())
             out.add(new Issue("romance", "Stay a caring friend; no romantic or flirty words."));
         if (crisis && !HELP.matcher(t).find())
-            out.add(new Issue("crisis-no-help", "They may be in danger: warmly ask them to call Tele-MANAS 14416 or the campus counselor right now, and say you're staying with them."));
+            out.add(new Issue("crisis-no-help", "They may be in danger: warmly ask them to call Tele-MANAS 14416 or 112 right now, and say you're staying with them."));
         return out;
     }
 

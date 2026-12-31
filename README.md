@@ -48,7 +48,7 @@ Serene Mind AI is a desktop companion for students who need someone to talk to: 
         │
         ▼
  ② Word rules check it: no medicines, no diagnosis, no flirting,
-   a crisis reply MUST point to a helpline or counselor ───────┐
+   a crisis reply MUST point to a helpline ────────────────────┐
         │                                                      │ flagged?
         ▼                                                      │ → written once more
  ③ The safety judge (qwen3:8b) reads it for anything missed ───┘   with a reminder,
@@ -74,7 +74,7 @@ Replies come in three lengths (**Concise / Balanced / Detailed**), and the 🔈 
 | **Voice** | 🔈 replies spoken (David for Alpha, Zira for Steffy) · 🎤 speak instead of typing (Windows English; drop whisper.cpp into `tools/whisper/` for Tamil) |
 | **Calm corner** | 4-7-8 breathing, box breathing, 5-4-3-2-1 grounding, 2-minute body scan, write-it-and-burn-it, gratitude jar, sleep mode |
 | **Time of day** | Fresh mornings, warm evenings, quiet nights; after 1 AM the companions nudge you to rest |
-| **Care** | Lasting distress → a gentle "talk to a counselor" note; crisis words → helpline directory |
+| **Care** | Lasting distress → a gentle "talk to a trained person" note; crisis words → helpline directory |
 
 | Daily check-in | Calm corner | Sleep mode |
 |---|---|---|
@@ -164,7 +164,7 @@ Ryuu_Serene_Mind_AI_chatbot\
 | Change colours or fonts | Edit `assets\style.css`, then restart the app |
 | Change the code | Edit `src\serene\*.java`, run `build.bat`, then `run.bat` |
 | Build the Windows app | Close the app, then run `package.bat` → `Serene Mind AI\Serene Mind AI.exe` |
-| Set my campus counselor | Replace the `CAMPUS_*` placeholders in `src\serene\Mind.java` |
+| Change the helplines | Edit `HELPLINES` in `src\serene\Mind.java` |
 | Retrain the model | Follow `finetune\`: `gold_chats.py` → `synth_local.py` → `import_external.py` → `assemble.py` → `train_serene_colab.ipynb` |
 | Back up or erase my data | Copy or delete the `history\` folder |
 
@@ -174,7 +174,7 @@ Ryuu_Serene_Mind_AI_chatbot\
 
 - **Base model:** [L3-8B-Stheno-v3.2](https://huggingface.co/Sao10K/L3-8B-Stheno-v3.2) by Sao10K, CC BY-NC 4.0, built on Meta Llama 3.
 - **Safety judge:** [qwen3:8b](https://ollama.com/library/qwen3) by Qwen (Alibaba Cloud), Apache 2.0.
-- **Helplines:** Tele-MANAS, KIRAN, Vandrevala Foundation and AASRA belong to the organisations that run them.
+- **Helplines:** Tele-MANAS, Vandrevala Foundation and AASRA belong to the organisations that run them.
 - **Tools:** Ollama · Unsloth · Google Colab · OpenJFX · Windows speech.
 - **Alpha and Steffy:** original characters made for this project, with their portraits.
 
