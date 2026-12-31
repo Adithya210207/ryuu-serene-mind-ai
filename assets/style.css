@@ -724,7 +724,6 @@
     -fx-padding: 12px 16px;
 }
 .help-name   { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white; }
-.help-line   { -fx-font-size: 12.5px; -fx-text-fill: rgba(255, 255, 255, 0.85); }
 .help-number {
     -fx-font-family: "Bahnschrift";
     -fx-font-weight: bold;
