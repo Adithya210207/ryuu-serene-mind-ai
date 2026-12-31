@@ -227,7 +227,7 @@ public final class ChatView extends StackPane {
         breathe.setOnAction(e -> calm.corner(this::openSleep));
         Button journey = Ui.iconButton(Ui.I_HISTORY, "Your journey: moods and memories");
         journey.setOnAction(e -> calm.journey(this::refreshMood));
-        Button help = Ui.iconButton(Ui.I_PHONE, "24/7 helplines");
+        Button help = Ui.iconButton(Ui.I_PHONE, "Campus counselor & 24/7 helplines");
         help.getStyleClass().add("icon-btn-help");
         help.setOnAction(e -> openHelplines(false));
 
@@ -454,11 +454,11 @@ public final class ChatView extends StackPane {
         // ---- professional support advisory (shown only when the tracker sees prolonged distress)
         Label advTitle = new Label("A gentle note");
         advTitle.getStyleClass().add("adv-title");
-        Label advText = new Label("You've been carrying a lot across these messages. Talking to a trained person "
-                + "could really help. Tele-MANAS 14416 is free and confidential.");
+        Label advText = new Label("You've been carrying a lot across these messages. Talking to the campus counselor "
+                + "or a therapist could really help. You deserve that support.");
         advText.getStyleClass().add("adv-text");
         advText.setWrapText(true);
-        Button advBtn = Ui.button(Ui.I_PHONE, "See helplines", "adv-btn");
+        Button advBtn = Ui.button(Ui.I_PHONE, "Counselor & helplines", "adv-btn");
         advBtn.setMaxWidth(Double.MAX_VALUE);
         advBtn.setOnAction(e -> openHelplines(false));
         advisoryCard.getChildren().setAll(advTitle, advText, advBtn);
@@ -1203,8 +1203,19 @@ public final class ChatView extends StackPane {
         box.requestFocus();
     }
 
-    /** National 24/7 helplines. */
+    /** Campus counselor + national 24/7 helplines. */
     private void openHelplines(boolean crisis) {
+        VBox campus = new VBox(4);
+        campus.getStyleClass().add("help-card");
+        Label ct = new Label(Mind.CAMPUS_NAME);
+        ct.getStyleClass().add("help-name");
+        campus.getChildren().addAll(ct,
+                helpLine("Location", Mind.CAMPUS_LOCATION), helpLine("Hours", Mind.CAMPUS_HOURS),
+                helpLine("Contact", Mind.CAMPUS_CONTACT));
+        Label conf = new Label(Mind.CAMPUS_NOTE);
+        conf.getStyleClass().add("setup-note");
+        campus.getChildren().add(conf);
+
         VBox lines = new VBox(8);
         for (Mind.Helpline l : Mind.HELPLINES) {
             Label n = new Label(l.name());
@@ -1220,12 +1231,14 @@ public final class ChatView extends StackPane {
         }
         Label nat = new Label("VERIFIED NATIONAL 24/7 HELPLINES");
         nat.getStyleClass().add("setup-label");
+        Label cam = new Label("CAMPUS COUNSELING");
+        cam.getStyleClass().add("setup-label");
 
         VBox s = sheet(header(crisis ? "You are not alone" : "Support directory",
                         crisis ? "What you're feeling matters, and you deserve support right now. "
                                 + "Please call one of these, free and confidential, any time of day."
                                 : "Confidential support, available 24 hours a day, 7 days a week."),
-                nat, lines);
+                cam, campus, nat, lines);
         if (crisis) s.getStyleClass().add("crisis-sheet");
         s.setMaxWidth(700);
         ScrollPane sp = new ScrollPane(s);
@@ -1234,6 +1247,12 @@ public final class ChatView extends StackPane {
         sp.setMaxWidth(740);
         sp.setMaxHeight(Region.USE_PREF_SIZE);
         showOverlay(sp, null);
+    }
+
+    private Label helpLine(String k, String v) {
+        Label l = new Label(k + ":  " + v);
+        l.getStyleClass().add("help-line");
+        return l;
     }
 
     /** Search across all of this companion's chats; click one to open it. */

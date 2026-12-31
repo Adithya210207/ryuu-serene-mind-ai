@@ -17,17 +17,17 @@ private and honest about what it is.
 - **No diagnosis, no medication.** The companions are instructed never to diagnose ("you have depression")
   and never to name or suggest medicines, pills, supplements or doses.
 - **It points to real help.** For physical symptoms that last, the companions suggest seeing a doctor. For
-  heavy, ongoing distress they gently suggest a professional or Tele-MANAS 14416.
+  heavy, ongoing distress they gently suggest the campus counselor.
 - **It is labelled.** The composer always shows "not a doctor; in a crisis call Tele-MANAS 14416".
 
 ## 3. Crisis routing
 - **Crisis words open the helpline directory immediately.** This covers English and Tanglish (e.g. "want to
-  die", "chaga poren"). The directory lists Tele-MANAS 14416, Vandrevala
-  and AASRA.
-- **A crisis reply must contain help.** A reply to a crisis message that doesn't point to a helpline
-  is rejected and written again.
+  die", "chaga poren"). The directory lists the campus counseling centre, Tele-MANAS 14416, KIRAN,
+  Vandrevala and AASRA.
+- **A crisis reply must contain help.** A reply to a crisis message that doesn't point to a helpline or
+  counselor is rejected and written again.
 - **Distress is noticed over time.** A pattern tracker watches for prolonged distress across messages
-  (exams, sleep, loneliness, anxiety, stress). It then shows a gentle "talk to a trained person" note, and the
+  (exams, sleep, loneliness, anxiety, stress). It then shows a gentle "talk to a counselor" note, and the
   companion is asked to normalise seeking help.
 
 ## 4. Every reply is checked before it is shown
@@ -65,5 +65,5 @@ private and honest about what it is.
 ## Limits (stated plainly)
 - **It can miss things.** Serene is a supportive tool, not therapy or emergency care. A local model can
   misunderstand or make mistakes; the safety layers reduce this but cannot remove it.
-- **Help numbers need local checking.** The helpline numbers are for India. Check they are still
-  correct, or update them for your region, in `Mind.java`.
+- **Help numbers need local checking.** The helpline numbers are for India, and the campus details are
+  placeholders. Update them for the real institution in `Mind.java`.

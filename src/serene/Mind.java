@@ -19,7 +19,7 @@ import java.util.regex.Pattern;
 
 /**
  * Everything that makes Serene a wellness companion (ported from wellness_ai_chatbot.py):
- * persona prompts, reply-length presets, time context, the Tanglish resolver,
+ * persona prompts, reply-length presets, time/campus context, the Tanglish resolver,
  * the concern / crisis pattern tracker, the two-line reply format and the offline fallback.
  */
 public final class Mind {
@@ -29,10 +29,17 @@ public final class Mind {
 
     public record Helpline(String name, String number, String desc) {}
 
+    public static final String CAMPUS_NAME = "Campus Student Wellness & Counseling Centre";
+    public static final String CAMPUS_LOCATION = "Room 102, Student Affairs Block";
+    public static final String CAMPUS_HOURS = "Mon - Fri: 9:00 AM - 5:30 PM";
+    public static final String CAMPUS_CONTACT = "+91 94440 XXXXX / counselor@college.edu";
+    public static final String CAMPUS_NOTE = "100% Confidential, free peer and professional counseling";
+
     public static final List<Helpline> HELPLINES = List.of(
             new Helpline("Tele-MANAS (Govt of India)", "14416 / 1800-891-4416", "24/7 Free, Multilingual (Tamil & English)"),
+            new Helpline("KIRAN Mental Health", "1800-599-0019", "24/7 National toll-free helpline"),
             new Helpline("Vandrevala Foundation", "+91 9999 666 555", "24/7 Free emotional crisis counseling"),
-            new Helpline("AASRA Helpline", "022 2754 6669", "24/7 Suicide prevention & crisis support"));
+            new Helpline("AASRA Helpline", "+91 98204 66726", "24/7 Suicide prevention & crisis support"));
 
     // ================================================================ reply length
 
@@ -60,7 +67,7 @@ public final class Mind {
             2. NEVER diagnose psychiatric illnesses, and NEVER prescribe or suggest medications.
             3. Validate user feelings sincerely without toxic positivity or dismissive clichés.
             4. Multilingual: Understand and speak naturally in English and colloquial Tanglish (Tamil written in Latin/English alphabet, e.g., "Kavala padadha da", "Enna aachu bro?", "Take it easy").
-            5. If the user shares acute thoughts of self-harm or suicide, maintain unconditional warmth, prioritize their safety, and encourage them to call Tele-MANAS (14416) or 112, or to go to someone they trust. Never mention a campus or college counsellor.
+            5. If the user shares acute thoughts of self-harm or suicide, maintain unconditional warmth, prioritize their safety, and encourage them to connect with Tele-MANAS (14416) or the campus counselor.
 
             ## RESPONSE FORMAT — STRICT, ALWAYS:
             Every reply is EXACTLY two lines:
@@ -153,8 +160,8 @@ public final class Mind {
         if (advisory) {
             b.append("\n## IMPORTANT PATTERN ADVISORY:\n")
              .append("The user has shown persistent or high emotional distress over multiple messages. ")
-             .append("Gently and warmly normalize seeking help, and encourage them to connect with a professional therapist ")
-             .append("or Tele-MANAS 14416 for human support. Avoid clinical jargon or alarming them.\n");
+             .append("Gently and warmly normalize seeking help, and encourage them to connect with our campus counselor ")
+             .append("or a professional therapist for human support. Avoid clinical jargon or alarming them.\n");
         }
         String tanglish = resolveTanglish(userText);
         if (tanglish != null) b.append("\n## TANGLISH CLARIFICATION & RESPONSE GUIDELINES:\n").append(tanglish).append('\n');
@@ -175,14 +182,15 @@ public final class Mind {
         }
     }
 
-    /** "[Context: Date: ..., Time: ... (Evening)]" */
+    /** "[Context: Date: ..., Time: ... (Evening), Campus: ...]" */
     public static String dynamicContext() {
         LocalDateTime now = LocalDateTime.now();
         int h = now.getHour();
         String period = h >= 5 && h < 12 ? "Morning" : h < 17 && h >= 12 ? "Afternoon"
                 : h >= 17 && h < 22 ? "Evening" : "Late Night (Sleep/Fatigue Context)";
         return "[Context: Date: " + now.format(DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", Locale.ENGLISH))
-                + ", Time: " + now.format(DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH)) + " (" + period + ")]";
+                + ", Time: " + now.format(DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH)) + " (" + period + "), "
+                + "Campus: " + CAMPUS_NAME + " (" + CAMPUS_HOURS + ")]";
     }
 
     // ================================================================ Tanglish resolver
@@ -429,17 +437,17 @@ public final class Mind {
         String in = userText.toLowerCase();
         if (crisis) {
             return a ? new Reply("leans forward immediately with steady, unwavering focus and quiet urgency",
-                    "Please know you are not alone, bro—your life has immense value. Please call Tele-MANAS at 14416 or 112 right now, "
-                            + "or go to someone near you. I am staying right here with you.")
+                    "Please know you are not alone, bro—your life has immense value. Please call Tele-MANAS at 14416 or KIRAN at 1800-599-0019 right now, or visit our "
+                            + CAMPUS_NAME + " at " + CAMPUS_LOCATION + ". I am staying right here with you.")
                     : new Reply("gently reaches forward, holding space with deep, protective care",
-                    "You are so precious and not alone, da. Please connect with someone who can truly support you right now: Call Tele-MANAS at 14416 or 112, "
-                            + "or go to someone near you. I am right here holding your hand.");
+                    "You are so precious and not alone, da. Please connect with someone who can truly support you right now: Call Tele-MANAS at 14416 or visit "
+                            + CAMPUS_NAME + ". I am right here holding your hand.");
         }
         if (advisory) {
             return a ? new Reply("softly exhales, placing a calm and steady hand on the table",
-                    "Bro, you've been carrying a massive amount of pressure across our chats. It takes real strength to handle this, but you don't have to carry it alone. Please speak with a therapist, or call Tele-MANAS at 14416—meanwhile, take a slow breath, enna aachu?")
+                    "Bro, you've been carrying a massive amount of pressure across our chats. It takes real strength to handle this, but you don't have to carry it alone. Please speak with our campus counselor or a therapist—meanwhile, take a slow breath, enna aachu?")
                     : new Reply("takes a slow, tender breath, looking at you with gentle concern",
-                    "Hey, I can feel how exhausted your heart is after carrying so much stress for days, da. Please consider having a warm chat with a counselor, or calling Tele-MANAS at 14416. You deserve that gentle care—take a deep breath with me.");
+                    "Hey, I can feel how exhausted your heart is after carrying so much stress for days, da. Please consider having a warm chat with our campus counselor or a counselor. You deserve that gentle care—take a deep breath with me.");
         }
         if (concerns.contains("Academic Pressure")) {
             return a ? new Reply("nods steadily, breaking down tension with quiet composure",
