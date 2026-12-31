@@ -174,7 +174,7 @@ Ryuu_Serene_Mind_AI_chatbot\
 
 - **Base model:** [L3-8B-Stheno-v3.2](https://huggingface.co/Sao10K/L3-8B-Stheno-v3.2) by Sao10K, CC BY-NC 4.0, built on Meta Llama 3.
 - **Safety judge:** [qwen3:8b](https://ollama.com/library/qwen3) by Qwen (Alibaba Cloud), Apache 2.0.
-- **Helplines:** Tele-MANAS, KIRAN, Vandrevala Foundation and AASRA belong to the organisations that run them.
+- **Helplines:** Tele-MANAS, Vandrevala Foundation and AASRA belong to the organisations that run them.
 - **Tools:** Ollama · Unsloth · Google Colab · OpenJFX · Windows speech.
 - **Alpha and Steffy:** original characters made for this project, with their portraits.
 
