@@ -7,7 +7,8 @@ This repository and everything in it that was created by the copyright holder
 original Tkinter version, the companion personas (Alpha and Steffy) and their
 portraits, the prompts, safety rules and Tanglish lexicon, the fine-tuning
 scripts and notebooks, the ethics notes, the documentation and the screenshots
-— is the property of the copyright holder.
+— is the property of the copyright holder, except for the third-party material
+listed in section 5.
 
 1. PERMITTED USE
 
@@ -59,12 +60,17 @@ scripts and notebooks, the ethics notes, the documentation and the screenshots
 
    - L3-8B-Stheno-v3.2 (the base model, and the Serene_ryuu_v1 model
      fine-tuned from it) by Sao10K, licensed under CC BY-NC 4.0, built on Meta
-     Llama 3 and subject to the Meta Llama 3 Community License.
+     Llama 3 and subject to the Meta Llama 3 Community License, including its
+     Acceptable Use Policy. Built with Meta Llama 3. The Serene_ryuu_v1 model
+     may be used and shared under those two licenses; sections 1 and 2 above do
+     not apply to it. Copies: LLAMA3_LICENSE.txt and Notice.txt in
+     "HuggingFace/Serene_ryuu_v1-GGUF/";
+     https://creativecommons.org/licenses/by-nc/4.0/
    - qwen3:8b (the safety judge model) by Alibaba Cloud (Qwen), licensed under
      the Apache License 2.0; phi4-mini by Microsoft, licensed under the MIT
      License.
-   - JavaFX / OpenJFX (in lib/), licensed under GPL v2 with the Classpath
-     Exception.
+   - JavaFX / OpenJFX (not included in this repository), licensed under GPL v2
+     with the Classpath Exception.
    - The helpline names and numbers listed in the app belong to the
      organisations that run them.
    - Ollama, Unsloth, Google Colab, Windows speech and whisper.cpp, used as

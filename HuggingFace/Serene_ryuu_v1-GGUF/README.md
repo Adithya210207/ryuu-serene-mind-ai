@@ -23,6 +23,8 @@ tags:
 # 🌙 Serene_ryuu_v1
 
 *a quiet place to talk* · the model behind **[Serene Mind AI](https://github.com/Adithya210207/ryuu-serene-mind-ai)**
+
+**Built with Meta Llama 3**
 </div>
 
 A mental-wellness **companion** model for college students. It speaks as **Alpha** (grounded, like an elder brother) or **Steffy** (gentle, like a best friend), in English or **Tanglish**, always in a calm two-line style:
@@ -83,7 +85,9 @@ The Modelfile's system prompt includes the hard rules from that cheat sheet.
 
 ## 📜 Licence & credits
 
-- **This model:** CC BY-NC 4.0, **non-commercial use only**, with credit, following its base model.
+- **Built with Meta Llama 3.** Meta's licence is in [`LLAMA3_LICENSE.txt`](LLAMA3_LICENSE.txt) (it includes the Acceptable Use Policy) and its notice is in [`Notice.txt`](Notice.txt). Keep both files with any copy you share.
+- **This model:** [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), **non-commercial use only**, with credit, following its base model. The Meta Llama 3 Community License applies too.
+- **Changes from the base model:** fine-tuned with LoRA, merged, and converted to `Q8_0` GGUF.
 - **Base model:** L3-8B-Stheno-v3.2 by **Sao10K** (CC BY-NC 4.0), built on **Meta Llama 3** (Meta Llama 3 Community License).
 - **Alpha and Steffy:** original characters made for Serene Mind AI.
 - **Fine-tuning, data and app:** © 2026 Adithya V. The Serene Mind AI code is under its own licence: see the [LICENSE](https://github.com/Adithya210207/ryuu-serene-mind-ai/blob/main/LICENSE).

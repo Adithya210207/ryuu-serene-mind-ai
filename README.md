@@ -11,6 +11,8 @@
 
 `Java 26` · `JavaFX 26.0.1` · `Ollama 0.40` · `Llama-3 8B (Stheno v3.2) + LoRA` · `qwen3 safety judge` · `Windows`
 
+**Built with Meta Llama 3**
+
 </div>
 
 ---
@@ -172,7 +174,8 @@ Ryuu_Serene_Mind_AI_chatbot\
 
 ## 📜 Credits & licences
 
-- **Base model:** [L3-8B-Stheno-v3.2](https://huggingface.co/Sao10K/L3-8B-Stheno-v3.2) by Sao10K, CC BY-NC 4.0, built on Meta Llama 3.
+- **Base model:** [L3-8B-Stheno-v3.2](https://huggingface.co/Sao10K/L3-8B-Stheno-v3.2) by Sao10K, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), built on Meta Llama 3.
+- **Serene_ryuu_v1:** **Built with Meta Llama 3.** Changed from L3-8B-Stheno-v3.2 by LoRA fine-tuning, then merged and converted to GGUF. Shared under CC BY-NC 4.0 (non-commercial only) and the [Meta Llama 3 Community License](HuggingFace/Serene_ryuu_v1-GGUF/LLAMA3_LICENSE.txt), which includes Meta's Acceptable Use Policy. Notice: [Notice.txt](HuggingFace/Serene_ryuu_v1-GGUF/Notice.txt).
 - **Safety judge:** [qwen3:8b](https://ollama.com/library/qwen3) by Qwen (Alibaba Cloud), Apache 2.0.
 - **Helplines:** Tele-MANAS, KIRAN, Vandrevala Foundation and AASRA belong to the organisations that run them.
 - **Tools:** Ollama · Unsloth · Google Colab · OpenJFX · Windows speech.
@@ -201,7 +204,7 @@ If you would like to use any part of this project, please contact me first for p
 
 The full legal terms are in the [**LICENSE**](LICENSE) file.
 
-> Third-party parts keep their own owners and licences: the base model L3-8B-Stheno-v3.2 (CC BY-NC 4.0), the judge model qwen3 (Apache 2.0) and OpenJFX (GPL v2 + Classpath Exception). See **Credits & licences** above.
+> These terms cover only the author's own work. Third-party parts keep their own owners and licences: the base model L3-8B-Stheno-v3.2 and the Serene_ryuu_v1 model made from it (CC BY-NC 4.0 + Meta Llama 3 Community License), the judge model qwen3 (Apache 2.0) and OpenJFX (GPL v2 + Classpath Exception). See **Credits & licences** above.
 
 <div align="center">
 

@@ -36,7 +36,8 @@ repo = f"{user}/{NAME}-GGUF"
 retry("create repo", lambda: api.create_repo(repo, repo_type="model", private=False, exist_ok=True))
 print(f"{repo}: page files ...", flush=True)
 retry("page files", lambda: api.upload_folder(repo_id=repo, repo_type="model", folder_path=FOLDER,
-                                              allow_patterns=["README.md", "Modelfile", "portrait.jpg"],
+                                              allow_patterns=["README.md", "Modelfile", "portrait.jpg",
+                                                              "LLAMA3_LICENSE.txt", "Notice.txt"],
                                               commit_message=f"{NAME}: model card, Modelfile and portrait"))
 if SMALL_ONLY:
     print(f"OK (small files) https://huggingface.co/{repo}", flush=True)
