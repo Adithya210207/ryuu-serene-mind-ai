@@ -26,6 +26,8 @@ tags:
 
 **Built with Meta Llama 3**
 
+<sub>Made by Adithya V. Independent project, not affiliated with or endorsed by Meta.</sub>
+
 <sub>L3 is short for Llama 3. In Ollama and the app it is called `Serene_ryuu_v1`.</sub>
 </div>
 

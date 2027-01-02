@@ -13,6 +13,8 @@
 
 **Built with Meta Llama 3**
 
+<sub>Made by Adithya V. Independent project, not affiliated with or endorsed by Meta.</sub>
+
 </div>
 
 ---
