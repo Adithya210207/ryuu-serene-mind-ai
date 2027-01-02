@@ -20,11 +20,13 @@ tags:
 <div align="center">
 <img src="portrait.jpg" alt="Serene Mind AI: Alpha and Steffy" width="640">
 
-# 🌙 Serene_ryuu_v1
+# 🌙 Llama-3-Serene_ryuu_v1
 
 *a quiet place to talk* · the model behind **[Serene Mind AI](https://github.com/Adithya210207/ryuu-serene-mind-ai)**
 
 **Built with Meta Llama 3**
+
+<sub>In Ollama and the app it is called `Serene_ryuu_v1`.</sub>
 </div>
 
 A mental-wellness **companion** model for college students. It speaks as **Alpha** (grounded, like an elder brother) or **Steffy** (gentle, like a best friend), in English or **Tanglish**, always in a calm two-line style:

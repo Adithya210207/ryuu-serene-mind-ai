@@ -88,7 +88,7 @@ Replies come in three lengths (**Concise / Balanced / Detailed**), and the 🔈 
 
 1. **Install** [Ollama](https://ollama.com) (0.40 or newer).
 2. **Get the Serene model** from Hugging Face (8.5 GB, too big for GitHub):
-   **[Adithya210207-Ryuu/Serene_ryuu_v1-GGUF](https://huggingface.co/Adithya210207-Ryuu/Serene_ryuu_v1-GGUF)**
+   **[Adithya210207-Ryuu/Llama-3-Serene_ryuu_v1-GGUF](https://huggingface.co/Adithya210207-Ryuu/Llama-3-Serene_ryuu_v1-GGUF)**
 
    Download `Serene_ryuu_v1.gguf` and `Modelfile` into one folder and, from a terminal there:
    ```bash
