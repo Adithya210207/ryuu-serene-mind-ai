@@ -1,5 +1,5 @@
-"""Uploads Serene_ryuu_v1 to Hugging Face (public model repo <user>/Llama-3-Serene_ryuu_v1-GGUF;
-Meta's Llama 3 licence wants "Llama 3" at the start of the name).
+"""Uploads Serene_ryuu_v1 to Hugging Face (public model repo <user>/L3-Serene_ryuu_v1-GGUF;
+L3 is short for Llama 3; Meta's licence asks for "Llama 3" itself, the owner chose L3).
 Log in first, yourself:  hf auth login     Then:  py upload.py [--small-only]   (safe to re-run: it resumes)
 
 Same approach as TQQ Chatbox's upload.py: this connection often resets requests to huggingface.co, so every
@@ -33,7 +33,7 @@ def retry(what, fn, tries=40):
 
 user = retry("login check", lambda: api.whoami()["name"])
 print("logged in as:", user, flush=True)
-repo = f"{user}/Llama-3-{NAME}-GGUF"
+repo = f"{user}/L3-{NAME}-GGUF"
 retry("create repo", lambda: api.create_repo(repo, repo_type="model", private=False, exist_ok=True))
 print(f"{repo}: page files ...", flush=True)
 retry("page files", lambda: api.upload_folder(repo_id=repo, repo_type="model", folder_path=FOLDER,
